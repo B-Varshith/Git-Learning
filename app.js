@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "novacalc.history.v1";
+  const THEME_KEY = "novacalc.theme.v1";
   const MAX_HISTORY_ITEMS = 12;
 
   const calculator = new window.Calculator();
@@ -9,6 +10,8 @@
   const expression = document.getElementById("expression");
   const historyList = document.getElementById("history-list");
   const clearHistoryButton = document.getElementById("clear-history");
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const keys = Array.from(document.querySelectorAll(".key"));
   const flashTimers = new WeakMap();
   let history = loadHistory();
@@ -252,6 +255,41 @@
     return item;
   }
 
+  function getStoredTheme() {
+    try {
+      const stored = window.localStorage.getItem(THEME_KEY);
+      return stored === "light" || stored === "dark" ? stored : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyTheme(theme, persist = false) {
+    const nextTheme = theme === "light" ? "dark" : "light";
+
+    document.documentElement.dataset.theme = theme;
+    themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+    themeToggle.title = `Switch to ${nextTheme} theme`;
+
+    if (themeColorMeta) {
+      themeColorMeta.content = theme === "light" ? "#f2f1ea" : "#070910";
+    }
+
+    if (persist) {
+      try {
+        window.localStorage.setItem(THEME_KEY, theme);
+      } catch {
+        // The theme still applies for this visit when storage is unavailable.
+      }
+    }
+  }
+
+  function handleSystemThemeChange(event) {
+    if (!getStoredTheme()) {
+      applyTheme(event.matches ? "light" : "dark");
+    }
+  }
+
   keys.forEach((key) => {
     key.addEventListener("click", (event) => {
       handleKey(key);
@@ -270,8 +308,20 @@
     renderHistory();
   });
 
+  themeToggle.addEventListener("click", () => {
+    const current =
+      document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    applyTheme(current === "light" ? "dark" : "light", true);
+  });
+
+  const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: light)");
+  colorSchemeQuery.addEventListener("change", handleSystemThemeChange);
+
   window.addEventListener("keydown", handleKeyboard);
 
+  applyTheme(
+    document.documentElement.dataset.theme === "light" ? "light" : "dark",
+  );
   renderHistory();
   render();
 })();
