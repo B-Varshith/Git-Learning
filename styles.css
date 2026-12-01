@@ -463,6 +463,17 @@ h2 {
   opacity: 0.6;
 }
 
+.calculator__hint-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calculator__hint-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
 .history {
   display: flex;
   flex-direction: column;
