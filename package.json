@@ -1,0 +1,9 @@
+{
+  "name": "novacalc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A responsive calculator built with vanilla HTML, CSS, and JavaScript.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
