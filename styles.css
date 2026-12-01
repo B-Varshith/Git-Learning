@@ -432,6 +432,12 @@ h2 {
   color: var(--danger);
 }
 
+.text-button:disabled {
+  color: var(--text-muted);
+  cursor: default;
+  opacity: 0.4;
+}
+
 .history__list {
   display: flex;
   flex: 1;
@@ -444,6 +450,76 @@ h2 {
   list-style: none;
   scrollbar-color: var(--border-strong) transparent;
   scrollbar-width: thin;
+}
+
+.history__item {
+  border-bottom: 1px solid var(--border);
+}
+
+.history__item:last-child {
+  border-bottom: 0;
+}
+
+.history__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding: 11px 9px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    transform 100ms ease;
+}
+
+.history__entry:hover {
+  background: var(--surface-raised);
+}
+
+.history__entry:active {
+  transform: scale(0.985);
+}
+
+.history__entry-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.history__expression {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history__time {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 0.59rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.history__result {
+  overflow: hidden;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1.12rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .history__empty {

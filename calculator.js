@@ -231,6 +231,13 @@
         : `-${this.current}`;
     }
 
+    recall(value) {
+      this.clear();
+      this.current = String(value);
+      this.overwrite = true;
+      this.justEvaluated = true;
+    }
+
     backspace() {
       if (this.error || this.justEvaluated) {
         this.clear();

@@ -91,6 +91,20 @@ test("continues calculating with the previous result", () => {
   assert.equal(stateFor("2+2=*3=").display, "12");
 });
 
+test("recalls a result from history", () => {
+  const calculator = new Calculator();
+  calculator.recall("42");
+
+  assert.equal(calculator.getState().display, "42");
+
+  calculator.inputDigit("7");
+  assert.equal(calculator.getState().display, "7");
+
+  calculator.recall("42");
+  press(calculator, "+8=");
+  assert.equal(calculator.getState().display, "50");
+});
+
 test("supports negative values", () => {
   const calculator = new Calculator();
   press(calculator, "5s+2=");
