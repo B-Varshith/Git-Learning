@@ -298,6 +298,15 @@ h2 {
   line-height: 1.05;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: font-size 140ms ease;
+}
+
+.display__value.is-long {
+  font-size: clamp(2rem, 5.5vw, 3rem);
+}
+
+.display__value.is-very-long {
+  font-size: clamp(1.55rem, 4.3vw, 2.35rem);
 }
 
 .keypad {
