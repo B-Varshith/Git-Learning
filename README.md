@@ -7,14 +7,16 @@ A modern, responsive calculator built with plain HTML, CSS, and JavaScript — n
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-f7df1e?style=flat-square&logo=javascript&logoColor=111)
 ![Tests](https://img.shields.io/badge/tests-23%20passing-d4ff72?style=flat-square)
 
+NovaCalc pairs a large, readable display with keyboard-first input, a locally stored calculation history, and a theme that follows your system by default.
+
 ## Features
 
 - **Four-function calculator** with decimals, percentages, sign toggling, and backspace
-- **Keyboard support** for fast entry
+- **Keyboard support** for fast entry without reaching for the mouse
 - **Calculation history** that persists in `localStorage`
 - **Reusable results** — click any history entry to bring it back
 - **Light and dark themes** with a saved preference and automatic system-theme detection
-- **Responsive layout** from small phones to desktop
+- **Responsive layout** that stacks gracefully on small screens
 - **Accessible controls** with semantic markup, focus styles, labels, and reduced-motion support
 - **Zero dependencies** and a tested calculator engine
 
@@ -32,6 +34,15 @@ npx serve .
 
 Then visit `http://localhost:8000`.
 
+A local server is recommended if your browser restricts `localStorage` for files opened directly from disk.
+
+## Quick tour
+
+1. Enter numbers with the keypad or your keyboard.
+2. Choose an operator, enter the second number, and press `Enter` or `=`.
+3. Click any entry in the History panel to reuse its result in a new calculation.
+4. Use the button in the top-right corner to switch between light and dark themes.
+
 ## Keyboard shortcuts
 
 | Key | Action |
@@ -45,6 +56,32 @@ Then visit `http://localhost:8000`.
 | `%` | Percent |
 | `F9` | Toggle positive / negative |
 
+## Calculation behavior
+
+- Chained operations are evaluated immediately from left to right, like a standard pocket calculator.
+- Input is limited to 12 digits, and results are normalized to reduce floating-point noise (`0.1 + 0.2` displays as `0.3`).
+- Percentages adapt to the pending operation: `200 + 10%` calculates 10% of 200 before adding.
+- Dividing by zero shows a clear error; type a new digit to start over.
+
+| Example | Result |
+| --- | --- |
+| `128 + 64 =` | `192` |
+| `7.5 * 4 =` | `30` |
+| `200 - 10% =` | `180` |
+| `5 / 0 =` | `Error` (cannot divide by zero) |
+
+## History
+
+Every completed calculation is saved with its expression, result, and timestamp. The newest entry appears first, and the list keeps the 12 most recent calculations.
+
+- Click an entry to recall its result.
+- Use **Clear** to remove the entire history.
+- History survives page reloads but never leaves your browser.
+
+## Privacy
+
+NovaCalc does not send calculation data anywhere. There are no analytics, tracking scripts, external fonts, or network requests from the app. History and theme preferences live entirely in your browser's local storage.
+
 ## Tests
 
 The calculator engine is covered by the Node.js built-in test runner:
@@ -53,7 +90,7 @@ The calculator engine is covered by the Node.js built-in test runner:
 npm test
 ```
 
-No installation is required (Node.js 18+). The current suite covers arithmetic, decimals, floating-point cleanup, percentages, error handling, input limits, history recall, and more.
+No installation is required (Node.js 18+). The suite covers arithmetic, decimals, floating-point cleanup, percentages, error handling, input limits, history recall, and more.
 
 ## Project structure
 
@@ -68,9 +105,11 @@ No installation is required (Node.js 18+). The current suite covers arithmetic, 
     └── calculator.test.js  # Engine unit tests
 ```
 
-## Notes
+## Development
 
-- History is stored locally in the browser and is limited to the 12 most recent calculations.
-- The theme follows the operating system by default until you choose one with the toggle.
-- Chained operations are evaluated immediately from left to right, like a standard pocket calculator.
-- This repository was built feature-by-feature, with a focused Git commit for each step.
+This repository was built feature-by-feature, with a focused Git commit for each step. When changing calculator behavior:
+
+1. Update `calculator.js`.
+2. Add or adjust coverage in `tests/calculator.test.js`.
+3. Run `npm test`.
+4. Commit the code and tests together.
