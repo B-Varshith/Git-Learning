@@ -13,8 +13,12 @@
   const themeToggle = document.getElementById("theme-toggle");
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const memoryStatus = document.getElementById("memory-status");
+  const copyButton = document.getElementById("copy-result");
+  const toast = document.getElementById("toast");
   const keys = Array.from(document.querySelectorAll(".key, .memory-key"));
   const flashTimers = new WeakMap();
+  let copyFeedbackTimer = null;
+  let toastTimer = null;
   let history = loadHistory();
 
   const keyboardMap = {
@@ -137,6 +141,8 @@
     const state = calculator.getState();
     const displayLength = state.display.length;
 
+    window.clearTimeout(copyFeedbackTimer);
+    resetCopyFeedback();
     display.textContent = state.display;
     display.classList.toggle("is-long", displayLength > 9);
     display.classList.toggle("is-very-long", displayLength > 14);
@@ -295,6 +301,73 @@
     renderHistory();
   }
 
+  function fallbackCopy(text) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.setAttribute("aria-hidden", "true");
+    textarea.tabIndex = -1;
+    textarea.style.position = "fixed";
+    textarea.style.top = "-1000px";
+    textarea.style.opacity = "0";
+    document.body.append(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+
+    const copied = document.execCommand("copy");
+    textarea.remove();
+
+    if (!copied) {
+      throw new Error("The clipboard command failed.");
+    }
+  }
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toast.classList.remove("is-visible");
+    }, 2000);
+  }
+
+  function resetCopyFeedback() {
+    copyButton.classList.remove("is-copied");
+    copyButton.setAttribute("aria-label", "Copy displayed result");
+    copyButton.title = "Copy result";
+  }
+
+  async function copyDisplayedResult() {
+    const value = display.textContent;
+    let copied = false;
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      try {
+        fallbackCopy(value);
+        copied = true;
+      } catch {
+        showToast("Could not copy to clipboard");
+        return;
+      }
+    }
+
+    copyButton.classList.add("is-copied");
+    copyButton.setAttribute("aria-label", "Result copied");
+    copyButton.title = "Copied";
+    window.clearTimeout(copyFeedbackTimer);
+    copyFeedbackTimer = window.setTimeout(resetCopyFeedback, 1600);
+    showToast(`Copied ${value} to clipboard`);
+  }
+
   function getStoredTheme() {
     try {
       const stored = window.localStorage.getItem(THEME_KEY);
@@ -347,6 +420,8 @@
     saveHistory();
     renderHistory();
   });
+
+  copyButton.addEventListener("click", copyDisplayedResult);
 
   themeToggle.addEventListener("click", () => {
     const current =

@@ -14,6 +14,7 @@ NovaCalc pairs a large, readable display with keyboard-first input, a locally st
 - **Four-function calculator** with decimals, percentages, sign toggling, and backspace
 - **Keyboard support** for fast entry without reaching for the mouse
 - **Memory controls** for adding, subtracting, recalling, and clearing a stored value
+- **Copy to clipboard** so the displayed result is easy to reuse elsewhere
 - **Calculation history** that persists in `localStorage`
 - **Individual history cleanup** without losing the rest of the list
 - **Reusable results** — click any history entry to bring it back
@@ -43,7 +44,8 @@ A local server is recommended if your browser restricts `localStorage` for files
 1. Enter numbers with the keypad or your keyboard.
 2. Choose an operator, enter the second number, and press `Enter` or `=`.
 3. Click any entry in the History panel to reuse its result in a new calculation.
-4. Use the button in the top-right corner to switch between light and dark themes.
+4. Use the copy button in the display to copy the current result.
+5. Use the button in the top-right corner to switch between light and dark themes.
 
 ## Memory
 
@@ -57,6 +59,10 @@ The memory strip above the keypad stores one value for quick reuse:
 | `M−` | Subtract the displayed value from memory |
 
 The current memory value appears on the right side of the strip. Memory is kept while the page is open and is separate from calculation history and clearing the calculator.
+
+## Copying results
+
+Use the copy button in the top-left corner of the display to copy the current value to your clipboard. The button briefly switches to a checkmark and a confirmation toast appears at the bottom of the page. Clipboard access falls back to a hidden text field when the browser does not expose the async Clipboard API.
 
 ## Keyboard shortcuts
 

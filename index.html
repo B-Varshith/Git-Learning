@@ -94,6 +94,39 @@
           </div>
 
           <div class="display">
+            <button
+              class="display__copy"
+              id="copy-result"
+              type="button"
+              aria-label="Copy displayed result"
+              title="Copy result"
+            >
+              <svg
+                class="icon icon--copy"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="9" y="9" width="12" height="12" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <svg
+                class="icon icon--check"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+            </button>
             <div class="display__expression" id="expression" aria-hidden="true">
               Ready
             </div>
@@ -299,6 +332,8 @@
         <span>Made for quick thinking</span>
       </footer>
     </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="calculator.js"></script>
     <script src="app.js"></script>

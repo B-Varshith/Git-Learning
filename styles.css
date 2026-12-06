@@ -315,6 +315,7 @@ h2 {
 }
 
 .display {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -330,6 +331,64 @@ h2 {
   transition:
     background-color 220ms ease,
     border-color 220ms ease;
+}
+
+.display__copy {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  background: var(--surface-raised);
+  cursor: pointer;
+  opacity: 0.62;
+  place-items: center;
+  transition:
+    color 140ms ease,
+    background 140ms ease,
+    border-color 140ms ease,
+    opacity 140ms ease,
+    transform 100ms ease;
+}
+
+.display__copy:hover,
+.display__copy:focus-visible {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--surface-hover);
+  opacity: 1;
+}
+
+.display__copy:active {
+  transform: scale(0.94);
+}
+
+.display__copy .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.display__copy .icon--check {
+  display: none;
+}
+
+.display__copy.is-copied {
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+  opacity: 1;
+}
+
+.display__copy.is-copied .icon--copy {
+  display: none;
+}
+
+.display__copy.is-copied .icon--check {
+  display: block;
 }
 
 .display__expression {
@@ -738,6 +797,33 @@ h2 {
   border-radius: 50%;
   background: var(--text-muted);
   opacity: 0.55;
+}
+
+.toast {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: 26px;
+  max-width: calc(100% - 32px);
+  padding: 10px 17px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--surface-strong);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24);
+  font-size: 0.76rem;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 @media (max-width: 800px) {
