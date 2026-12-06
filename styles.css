@@ -577,6 +577,8 @@ h2 {
 }
 
 .history__item {
+  display: flex;
+  align-items: center;
   border-bottom: 1px solid var(--border);
 }
 
@@ -586,8 +588,10 @@ h2 {
 
 .history__entry {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
   width: 100%;
   padding: 11px 9px;
   border: 0;
@@ -599,6 +603,39 @@ h2 {
   transition:
     background 140ms ease,
     transform 100ms ease;
+}
+
+.history__delete {
+  display: grid;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin-right: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--text-muted);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.4;
+  place-items: center;
+  transition:
+    color 140ms ease,
+    background 140ms ease,
+    opacity 140ms ease;
+}
+
+.history__item:hover .history__delete,
+.history__delete:focus-visible {
+  opacity: 1;
+}
+
+.history__delete:hover {
+  color: var(--danger);
+  background: var(--surface-raised);
 }
 
 .history__entry:hover {

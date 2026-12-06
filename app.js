@@ -221,20 +221,23 @@
       empty.append(icon, message);
       fragment.append(empty);
     } else {
-      history.forEach((entry) => fragment.append(createHistoryItem(entry)));
+      history.forEach((entry, index) =>
+        fragment.append(createHistoryItem(entry, index)),
+      );
     }
 
     historyList.replaceChildren(fragment);
     clearHistoryButton.disabled = history.length === 0;
   }
 
-  function createHistoryItem(entry) {
+  function createHistoryItem(entry, index) {
     const item = document.createElement("li");
     const button = document.createElement("button");
     const heading = document.createElement("span");
     const expressionText = document.createElement("span");
     const timestamp = document.createElement("time");
     const result = document.createElement("span");
+    const deleteButton = document.createElement("button");
     const date = new Date(entry.createdAt);
 
     item.className = "history__item";
@@ -257,17 +260,39 @@
     });
     result.className = "history__result";
     result.textContent = entry.result;
+    deleteButton.className = "history__delete";
+    deleteButton.type = "button";
+    deleteButton.title = "Delete entry";
+    deleteButton.setAttribute(
+      "aria-label",
+      `Delete ${entry.expression} from history`,
+    );
+    deleteButton.textContent = "×";
 
     button.addEventListener("click", () => {
       calculator.recall(entry.result);
       render();
     });
 
+    deleteButton.addEventListener("click", () => {
+      deleteHistoryEntry(index);
+    });
+
     heading.append(expressionText, timestamp);
     button.append(heading, result);
-    item.append(button);
+    item.append(button, deleteButton);
 
     return item;
+  }
+
+  function deleteHistoryEntry(index) {
+    if (index < 0 || index >= history.length) {
+      return;
+    }
+
+    history.splice(index, 1);
+    saveHistory();
+    renderHistory();
   }
 
   function getStoredTheme() {

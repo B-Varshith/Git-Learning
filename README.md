@@ -15,6 +15,7 @@ NovaCalc pairs a large, readable display with keyboard-first input, a locally st
 - **Keyboard support** for fast entry without reaching for the mouse
 - **Memory controls** for adding, subtracting, recalling, and clearing a stored value
 - **Calculation history** that persists in `localStorage`
+- **Individual history cleanup** without losing the rest of the list
 - **Reusable results** — click any history entry to bring it back
 - **Light and dark themes** with a saved preference and automatic system-theme detection
 - **Responsive layout** that stacks gracefully on small screens
@@ -89,6 +90,7 @@ The current memory value appears on the right side of the strip. Memory is kept 
 Every completed calculation is saved with its expression, result, and timestamp. The newest entry appears first, and the list keeps the 12 most recent calculations.
 
 - Click an entry to recall its result.
+- Use the **×** button beside an entry to remove only that calculation.
 - Use **Clear** to remove the entire history.
 - History survives page reloads but never leaves your browser.
 
