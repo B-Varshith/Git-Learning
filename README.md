@@ -5,7 +5,7 @@ A modern, responsive calculator built with plain HTML, CSS, and JavaScript — n
 ![HTML](https://img.shields.io/badge/HTML-5-e34f26?style=flat-square&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-3-1572b6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-f7df1e?style=flat-square&logo=javascript&logoColor=111)
-![Tests](https://img.shields.io/badge/tests-23%20passing-d4ff72?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-26%20passing-d4ff72?style=flat-square)
 
 NovaCalc pairs a large, readable display with keyboard-first input, a locally stored calculation history, and a theme that follows your system by default.
 
@@ -13,6 +13,7 @@ NovaCalc pairs a large, readable display with keyboard-first input, a locally st
 
 - **Four-function calculator** with decimals, percentages, sign toggling, and backspace
 - **Keyboard support** for fast entry without reaching for the mouse
+- **Memory controls** for adding, subtracting, recalling, and clearing a stored value
 - **Calculation history** that persists in `localStorage`
 - **Reusable results** — click any history entry to bring it back
 - **Light and dark themes** with a saved preference and automatic system-theme detection
@@ -42,6 +43,19 @@ A local server is recommended if your browser restricts `localStorage` for files
 2. Choose an operator, enter the second number, and press `Enter` or `=`.
 3. Click any entry in the History panel to reuse its result in a new calculation.
 4. Use the button in the top-right corner to switch between light and dark themes.
+
+## Memory
+
+The memory strip above the keypad stores one value for quick reuse:
+
+| Control | Action |
+| --- | --- |
+| `MC` | Clear the stored memory value |
+| `MR` | Recall the memory value into the display |
+| `M+` | Add the displayed value to memory |
+| `M−` | Subtract the displayed value from memory |
+
+The current memory value appears on the right side of the strip. Memory is kept while the page is open and is separate from calculation history and clearing the calculator.
 
 ## Keyboard shortcuts
 

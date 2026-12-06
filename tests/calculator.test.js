@@ -105,6 +105,43 @@ test("recalls a result from history", () => {
   assert.equal(calculator.getState().display, "50");
 });
 
+test("stores a value in memory and recalls it", () => {
+  const calculator = new Calculator();
+  press(calculator, "9");
+  calculator.memoryAdd();
+  calculator.clear();
+
+  assert.equal(calculator.getState().display, "0");
+  assert.equal(calculator.getState().memory, "9");
+  assert.equal(calculator.getState().hasMemory, true);
+
+  calculator.memoryRecall();
+  press(calculator, "+3=");
+  assert.equal(calculator.getState().display, "12");
+});
+
+test("adds and subtracts values in memory", () => {
+  const calculator = new Calculator();
+  press(calculator, "10");
+  calculator.memoryAdd();
+  calculator.clear();
+  press(calculator, "3");
+  calculator.memorySubtract();
+
+  assert.equal(calculator.getState().memory, "7");
+});
+
+test("clearing memory does not change the displayed value", () => {
+  const calculator = new Calculator();
+  press(calculator, "15");
+  calculator.memoryAdd();
+  calculator.clearMemory();
+
+  assert.equal(calculator.getState().memory, "0");
+  assert.equal(calculator.getState().hasMemory, false);
+  assert.equal(calculator.getState().display, "15");
+});
+
 test("supports negative values", () => {
   const calculator = new Calculator();
   press(calculator, "5s+2=");

@@ -100,6 +100,53 @@
             <output class="display__value" id="display" aria-live="polite">0</output>
           </div>
 
+          <div class="memory-bar" role="group" aria-label="Memory controls">
+            <button
+              class="memory-key"
+              type="button"
+              data-action="memory-clear"
+              aria-label="Clear memory"
+              title="Clear memory"
+            >
+              MC
+            </button>
+            <button
+              class="memory-key"
+              type="button"
+              data-action="memory-recall"
+              aria-label="Recall memory"
+              title="Recall memory"
+            >
+              MR
+            </button>
+            <button
+              class="memory-key"
+              type="button"
+              data-action="memory-add"
+              aria-label="Add displayed value to memory"
+              title="Add to memory"
+            >
+              M+
+            </button>
+            <button
+              class="memory-key"
+              type="button"
+              data-action="memory-subtract"
+              aria-label="Subtract displayed value from memory"
+              title="Subtract from memory"
+            >
+              M−
+            </button>
+            <output
+              class="memory-status"
+              id="memory-status"
+              aria-live="polite"
+              aria-label="Memory value"
+            >
+              M · 0
+            </output>
+          </div>
+
           <div class="keypad" role="group" aria-label="Calculator keypad">
             <button
               class="key key--utility"

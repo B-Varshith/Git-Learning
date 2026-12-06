@@ -12,7 +12,8 @@
   const clearHistoryButton = document.getElementById("clear-history");
   const themeToggle = document.getElementById("theme-toggle");
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  const keys = Array.from(document.querySelectorAll(".key"));
+  const memoryStatus = document.getElementById("memory-status");
+  const keys = Array.from(document.querySelectorAll(".key, .memory-key"));
   const flashTimers = new WeakMap();
   let history = loadHistory();
 
@@ -64,6 +65,18 @@
           break;
         case "decimal":
           calculator.inputDecimal();
+          break;
+        case "memory-clear":
+          calculator.clearMemory();
+          break;
+        case "memory-recall":
+          calculator.memoryRecall();
+          break;
+        case "memory-add":
+          calculator.memoryAdd();
+          break;
+        case "memory-subtract":
+          calculator.memorySubtract();
           break;
         case "equals": {
           const entry = calculator.equals();
@@ -128,6 +141,8 @@
     display.classList.toggle("is-long", displayLength > 9);
     display.classList.toggle("is-very-long", displayLength > 14);
     expression.textContent = state.expression;
+    memoryStatus.textContent = `M · ${state.memory}`;
+    memoryStatus.classList.toggle("is-set", state.hasMemory);
 
     keys.forEach((key) => {
       const isActive =

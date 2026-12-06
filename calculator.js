@@ -51,6 +51,7 @@
 
   class Calculator {
     constructor() {
+      this.memory = 0;
       this.clear();
     }
 
@@ -88,6 +89,8 @@
         waitingForOperand: this.overwrite && this.operator !== null,
         justEvaluated: this.justEvaluated,
         error: this.error,
+        memory: formatNumber(this.memory),
+        hasMemory: this.memory !== 0,
       };
     }
 
@@ -236,6 +239,42 @@
       this.current = String(value);
       this.overwrite = true;
       this.justEvaluated = true;
+    }
+
+    clearMemory() {
+      this.memory = 0;
+    }
+
+    memoryRecall() {
+      if (this.error) {
+        this.clear();
+      }
+
+      this.current = formatNumber(this.memory);
+      this.overwrite = true;
+      this.justEvaluated = false;
+      this.lastExpression = "";
+    }
+
+    memoryAdd() {
+      this.updateMemory(1);
+    }
+
+    memorySubtract() {
+      this.updateMemory(-1);
+    }
+
+    updateMemory(direction) {
+      if (this.error) {
+        return;
+      }
+
+      const value = this.memory + Number.parseFloat(this.current) * direction;
+      const next = normalize(value);
+
+      if (Number.isFinite(next)) {
+        this.memory = next;
+      }
     }
 
     backspace() {
